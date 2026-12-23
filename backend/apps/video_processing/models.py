@@ -1,4 +1,5 @@
 """VideoUpload and VideoProcessingJob models."""
+
 from django.conf import settings
 from django.db import models
 
@@ -9,9 +10,14 @@ from apps.core.models import SoftDeleteModel, TimeStampedModel
 class VideoUpload(SoftDeleteModel):
     """Uploaded traffic video file metadata (binary stored on file/object storage)."""
 
-    camera = models.ForeignKey(Camera, on_delete=models.SET_NULL, null=True, blank=True, related_name="video_uploads")
+    camera = models.ForeignKey(
+        Camera, on_delete=models.SET_NULL, null=True, blank=True, related_name="video_uploads"
+    )
     uploaded_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="uploaded_videos"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="uploaded_videos",
     )
     title = models.CharField(max_length=200)
     file = models.FileField(upload_to="traffic_videos/%Y/%m/%d/")
@@ -49,12 +55,21 @@ class VideoProcessingJob(TimeStampedModel):
         (STATUS_CANCELLED, "Cancelled"),
     ]
 
-    video = models.ForeignKey(VideoUpload, on_delete=models.CASCADE, null=True, blank=True, related_name="jobs")
-    camera = models.ForeignKey(Camera, on_delete=models.SET_NULL, null=True, blank=True, related_name="processing_jobs")
-    created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="processing_jobs"
+    video = models.ForeignKey(
+        VideoUpload, on_delete=models.CASCADE, null=True, blank=True, related_name="jobs"
     )
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_PENDING, db_index=True)
+    camera = models.ForeignKey(
+        Camera, on_delete=models.SET_NULL, null=True, blank=True, related_name="processing_jobs"
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="processing_jobs",
+    )
+    status = models.CharField(
+        max_length=20, choices=STATUS_CHOICES, default=STATUS_PENDING, db_index=True
+    )
     progress_pct = models.FloatField(default=0.0)
     frame_sample_rate = models.PositiveSmallIntegerField(default=5)
     confidence_threshold = models.FloatField(default=0.45)
