@@ -1,4 +1,5 @@
 """Serializers for VehicleDetections, VehicleTracks, and MLModelVersions."""
+
 from rest_framework import serializers
 
 from apps.vehicle_detection.models import MLModelVersion, VehicleDetection, VehicleTrack
@@ -7,7 +8,16 @@ from apps.vehicle_detection.models import MLModelVersion, VehicleDetection, Vehi
 class MLModelVersionSerializer(serializers.ModelSerializer):
     class Meta:
         model = MLModelVersion
-        fields = ["id", "name", "version", "model_type", "framework", "metrics", "is_active", "created_at"]
+        fields = [
+            "id",
+            "name",
+            "version",
+            "model_type",
+            "framework",
+            "metrics",
+            "is_active",
+            "created_at",
+        ]
 
 
 class VehicleTrackSerializer(serializers.ModelSerializer):
