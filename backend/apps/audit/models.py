@@ -1,4 +1,5 @@
 """Immutable AuditLog model and helper logger."""
+
 from django.conf import settings
 from django.db import models
 
@@ -29,7 +30,9 @@ class AuditLog(TimeStampedModel):
     action = models.CharField(max_length=120, db_index=True)
     resource_type = models.CharField(max_length=100, db_index=True)
     resource_id = models.CharField(max_length=100, blank=True, db_index=True)
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_SUCCESS, db_index=True)
+    status = models.CharField(
+        max_length=20, choices=STATUS_CHOICES, default=STATUS_SUCCESS, db_index=True
+    )
     ip_address = models.GenericIPAddressField(null=True, blank=True)
     user_agent = models.CharField(max_length=255, blank=True)
     metadata = models.JSONField(default=dict, blank=True)
