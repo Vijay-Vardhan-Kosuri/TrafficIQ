@@ -1,4 +1,5 @@
 """Centralized DRF exception handler for TrafficIQ."""
+
 import logging
 
 from rest_framework import status

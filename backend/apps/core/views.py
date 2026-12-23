@@ -1,4 +1,5 @@
 """System health & readiness views."""
+
 from django.db import connection
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
