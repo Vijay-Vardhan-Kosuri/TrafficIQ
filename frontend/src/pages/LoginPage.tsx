@@ -111,13 +111,25 @@ export const LoginPage: React.FC = () => {
             />
           </div>
 
-          <button type="submit" className="tiq-btn tiq-btn-primary" disabled={isLoading} style={{ marginTop: 4 }}>
+          <button
+            type="submit"
+            className="tiq-btn tiq-btn-primary"
+            disabled={isLoading}
+            style={{ marginTop: 4 }}
+          >
             {isLoading ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
         <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid var(--border-subtle)" }}>
-          <div style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: 8 }}>
+          <div
+            style={{
+              fontSize: "0.75rem",
+              fontWeight: 600,
+              color: "var(--text-secondary)",
+              marginBottom: 8,
+            }}
+          >
             Quick-Fill Demo Role (Local Dev)
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -137,7 +149,14 @@ export const LoginPage: React.FC = () => {
           </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18, fontSize: "0.82rem" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            marginTop: 18,
+            fontSize: "0.82rem",
+          }}
+        >
           <Link to="/forgot-password" style={{ color: "var(--accent-primary)" }}>
             Forgot Password?
           </Link>
