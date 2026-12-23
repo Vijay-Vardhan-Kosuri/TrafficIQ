@@ -1,4 +1,5 @@
 """Views for Vehicle Detection results, tracks, statistics, and model versions."""
+
 from django.db.models import Avg, Count
 from rest_framework import viewsets
 from rest_framework.decorators import action
