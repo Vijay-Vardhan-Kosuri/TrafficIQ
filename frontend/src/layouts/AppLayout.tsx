@@ -38,40 +38,130 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
   {
     title: "Operations",
     items: [
-      { label: "Dashboard", path: "/", icon: <LayoutDashboard size={17} />, permission: "dashboard.view" },
-      { label: "Live Monitoring", path: "/monitoring/live", icon: <Activity size={17} />, permission: "cameras.view" },
-      { label: "Interactive Map", path: "/map", icon: <MapPin size={17} />, permission: "cameras.view" },
-      { label: "Incidents", path: "/incidents", icon: <AlertTriangle size={17} />, permission: "incidents.view" },
-      { label: "Notifications", path: "/notifications", icon: <Bell size={17} />, permission: "notifications.view" },
+      {
+        label: "Dashboard",
+        path: "/",
+        icon: <LayoutDashboard size={17} />,
+        permission: "dashboard.view",
+      },
+      {
+        label: "Live Monitoring",
+        path: "/monitoring/live",
+        icon: <Activity size={17} />,
+        permission: "cameras.view",
+      },
+      {
+        label: "Interactive Map",
+        path: "/map",
+        icon: <MapPin size={17} />,
+        permission: "cameras.view",
+      },
+      {
+        label: "Incidents",
+        path: "/incidents",
+        icon: <AlertTriangle size={17} />,
+        permission: "incidents.view",
+      },
+      {
+        label: "Notifications",
+        path: "/notifications",
+        icon: <Bell size={17} />,
+        permission: "notifications.view",
+      },
     ],
   },
   {
     title: "Vision & Analytics",
     items: [
-      { label: "Cameras", path: "/cameras", icon: <Camera size={17} />, permission: "cameras.view" },
-      { label: "Video Processing", path: "/videos", icon: <Upload size={17} />, permission: "videos.upload" },
-      { label: "Vehicle Detections", path: "/detections", icon: <Cpu size={17} />, permission: "detections.view" },
-      { label: "Density Analytics", path: "/density", icon: <BarChart3 size={17} />, permission: "density.view" },
-      { label: "Congestion", path: "/congestion", icon: <TrafficCone size={17} />, permission: "congestion.view" },
-      { label: "Traffic Prediction", path: "/predictions", icon: <GitBranch size={17} />, permission: "predictions.view" },
+      {
+        label: "Cameras",
+        path: "/cameras",
+        icon: <Camera size={17} />,
+        permission: "cameras.view",
+      },
+      {
+        label: "Video Processing",
+        path: "/videos",
+        icon: <Upload size={17} />,
+        permission: "videos.upload",
+      },
+      {
+        label: "Vehicle Detections",
+        path: "/detections",
+        icon: <Cpu size={17} />,
+        permission: "detections.view",
+      },
+      {
+        label: "Density Analytics",
+        path: "/density",
+        icon: <BarChart3 size={17} />,
+        permission: "density.view",
+      },
+      {
+        label: "Congestion",
+        path: "/congestion",
+        icon: <TrafficCone size={17} />,
+        permission: "congestion.view",
+      },
+      {
+        label: "Traffic Prediction",
+        path: "/predictions",
+        icon: <GitBranch size={17} />,
+        permission: "predictions.view",
+      },
     ],
   },
   {
     title: "Control & Reporting",
     items: [
-      { label: "Signal Optimization", path: "/signals", icon: <Sliders size={17} />, permission: "signals.view" },
-      { label: "Reports & Exports", path: "/reports", icon: <FileSpreadsheet size={17} />, permission: "reports.view" },
-      { label: "Maintenance", path: "/maintenance", icon: <Wrench size={17} />, permission: "maintenance.view" },
+      {
+        label: "Signal Optimization",
+        path: "/signals",
+        icon: <Sliders size={17} />,
+        permission: "signals.view",
+      },
+      {
+        label: "Reports & Exports",
+        path: "/reports",
+        icon: <FileSpreadsheet size={17} />,
+        permission: "reports.view",
+      },
+      {
+        label: "Maintenance",
+        path: "/maintenance",
+        icon: <Wrench size={17} />,
+        permission: "maintenance.view",
+      },
     ],
   },
   {
     title: "Administration",
     items: [
       { label: "Users", path: "/admin/users", icon: <Users size={17} />, permission: "users.view" },
-      { label: "Roles", path: "/admin/roles", icon: <UserCheck size={17} />, permission: "roles.view" },
-      { label: "Permissions", path: "/admin/permissions", icon: <Shield size={17} />, permission: "roles.view" },
-      { label: "Audit Logs", path: "/admin/audit-logs", icon: <ShieldAlert size={17} />, permission: "audit.view" },
-      { label: "System Settings", path: "/admin/settings", icon: <Settings size={17} />, permission: "settings.view" },
+      {
+        label: "Roles",
+        path: "/admin/roles",
+        icon: <UserCheck size={17} />,
+        permission: "roles.view",
+      },
+      {
+        label: "Permissions",
+        path: "/admin/permissions",
+        icon: <Shield size={17} />,
+        permission: "roles.view",
+      },
+      {
+        label: "Audit Logs",
+        path: "/admin/audit-logs",
+        icon: <ShieldAlert size={17} />,
+        permission: "audit.view",
+      },
+      {
+        label: "System Settings",
+        path: "/admin/settings",
+        icon: <Settings size={17} />,
+        permission: "settings.view",
+      },
     ],
   },
 ];
@@ -120,7 +210,9 @@ export const AppLayout: React.FC = () => {
               TQ
             </div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: "1.02rem", letterSpacing: "-0.01em" }}>TrafficIQ</div>
+              <div style={{ fontWeight: 700, fontSize: "1.02rem", letterSpacing: "-0.01em" }}>
+                TrafficIQ
+              </div>
               <div style={{ fontSize: "0.7rem", color: "var(--text-on-sidebar-muted)" }}>
                 Intelligent Mobility Ops
               </div>
@@ -191,7 +283,9 @@ export const AppLayout: React.FC = () => {
               marginBottom: 10,
             }}
           >
-            <div style={{ fontSize: "0.85rem", fontWeight: 600 }}>{user?.full_name || user?.username}</div>
+            <div style={{ fontSize: "0.85rem", fontWeight: 600 }}>
+              {user?.full_name || user?.username}
+            </div>
             <div style={{ fontSize: "0.72rem", color: "var(--text-on-sidebar-muted)" }}>
               {user?.roles?.[0]?.name || (user?.is_superuser ? "Super Admin" : "Operator")}
             </div>
@@ -199,7 +293,12 @@ export const AppLayout: React.FC = () => {
           <button
             type="button"
             className="tiq-btn tiq-btn-secondary tiq-btn-sm"
-            style={{ width: "100%", backgroundColor: "rgba(255,255,255,0.08)", color: "#faf9f6", borderColor: "rgba(255,255,255,0.14)" }}
+            style={{
+              width: "100%",
+              backgroundColor: "rgba(255,255,255,0.08)",
+              color: "#faf9f6",
+              borderColor: "rgba(255,255,255,0.14)",
+            }}
             onClick={handleLogout}
           >
             <LogOut size={14} /> Sign Out

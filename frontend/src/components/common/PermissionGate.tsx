@@ -24,7 +24,11 @@ interface PermissionGateProps {
   fallback?: React.ReactNode;
 }
 
-export const PermissionGate: React.FC<PermissionGateProps> = ({ permission, children, fallback = null }) => {
+export const PermissionGate: React.FC<PermissionGateProps> = ({
+  permission,
+  children,
+  fallback = null,
+}) => {
   const { hasPermission } = useAuthStore();
   if (!hasPermission(permission)) return <>{fallback}</>;
   return <>{children}</>;
