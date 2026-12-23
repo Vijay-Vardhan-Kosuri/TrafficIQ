@@ -1,4 +1,5 @@
 """TrafficZone, RoadSegment, Camera, and CameraHealthLog models."""
+
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
@@ -30,8 +31,12 @@ class RoadSegment(SoftDeleteModel):
     zone = models.ForeignKey(TrafficZone, on_delete=models.CASCADE, related_name="road_segments")
     name = models.CharField(max_length=180)
     road_code = models.CharField(max_length=40, unique=True, db_index=True)
-    lanes_count = models.PositiveSmallIntegerField(default=2, validators=[MinValueValidator(1), MaxValueValidator(16)])
-    speed_limit_kmh = models.PositiveSmallIntegerField(default=50, validators=[MinValueValidator(10), MaxValueValidator(160)])
+    lanes_count = models.PositiveSmallIntegerField(
+        default=2, validators=[MinValueValidator(1), MaxValueValidator(16)]
+    )
+    speed_limit_kmh = models.PositiveSmallIntegerField(
+        default=50, validators=[MinValueValidator(10), MaxValueValidator(160)]
+    )
     length_meters = models.PositiveIntegerField(default=500)
     start_lat = models.FloatField(validators=[MinValueValidator(-90.0), MaxValueValidator(90.0)])
     start_lng = models.FloatField(validators=[MinValueValidator(-180.0), MaxValueValidator(180.0)])
@@ -85,7 +90,9 @@ class Camera(SoftDeleteModel):
     stream_username = models.CharField(max_length=120, blank=True)
     stream_password_encrypted = models.CharField(max_length=255, blank=True)
 
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_ONLINE, db_index=True)
+    status = models.CharField(
+        max_length=20, choices=STATUS_CHOICES, default=STATUS_ONLINE, db_index=True
+    )
     is_active = models.BooleanField(default=True, db_index=True)
     fps = models.PositiveSmallIntegerField(default=25)
     resolution = models.CharField(max_length=32, default="1920x1080")
