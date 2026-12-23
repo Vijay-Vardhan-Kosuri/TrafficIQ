@@ -1,4 +1,5 @@
 """Authentication and User Management API views."""
+
 from django.contrib.auth import authenticate, get_user_model
 from django.utils import timezone
 from rest_framework import status, viewsets
@@ -202,7 +203,9 @@ class PasswordResetRequestView(APIView):
                 resource_type="User",
                 resource_id=user.id,
             )
-        payload = {"message": "If an account exists for that email, a reset token has been generated."}
+        payload = {
+            "message": "If an account exists for that email, a reset token has been generated."
+        }
         # Expose token only in DEBUG/testing mode so local dev & automated tests can verify flow
         from django.conf import settings
 
@@ -220,7 +223,9 @@ class PasswordResetConfirmView(APIView):
     def post(self, request):
         serializer = PasswordResetConfirmSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        token_obj = PasswordResetToken.objects.filter(token=serializer.validated_data["token"]).first()
+        token_obj = PasswordResetToken.objects.filter(
+            token=serializer.validated_data["token"]
+        ).first()
         if not token_obj or not token_obj.is_valid:
             return Response(
                 {"error": True, "message": "Invalid or expired password reset token."},
@@ -385,8 +390,18 @@ class UserViewSet(viewsets.ModelViewSet):
         user.is_suspended = False
         user.locked_until = None
         user.failed_login_attempts = 0
-        user.save(update_fields=["is_active", "is_suspended", "locked_until", "failed_login_attempts", "updated_at"])
-        record_audit_event(user=request.user, action="user.activated", resource_type="User", resource_id=user.id)
+        user.save(
+            update_fields=[
+                "is_active",
+                "is_suspended",
+                "locked_until",
+                "failed_login_attempts",
+                "updated_at",
+            ]
+        )
+        record_audit_event(
+            user=request.user, action="user.activated", resource_type="User", resource_id=user.id
+        )
         return Response(UserSummarySerializer(user).data)
 
     @action(detail=True, methods=["post"])
@@ -394,7 +409,9 @@ class UserViewSet(viewsets.ModelViewSet):
         user = self.get_object()
         user.is_active = False
         user.save(update_fields=["is_active", "updated_at"])
-        record_audit_event(user=request.user, action="user.deactivated", resource_type="User", resource_id=user.id)
+        record_audit_event(
+            user=request.user, action="user.deactivated", resource_type="User", resource_id=user.id
+        )
         return Response(UserSummarySerializer(user).data)
 
     @action(detail=True, methods=["post"])
@@ -402,7 +419,9 @@ class UserViewSet(viewsets.ModelViewSet):
         user = self.get_object()
         user.is_suspended = True
         user.save(update_fields=["is_suspended", "updated_at"])
-        record_audit_event(user=request.user, action="user.suspended", resource_type="User", resource_id=user.id)
+        record_audit_event(
+            user=request.user, action="user.suspended", resource_type="User", resource_id=user.id
+        )
         return Response(UserSummarySerializer(user).data)
 
     @action(detail=True, methods=["post"], url_path="assign-role")
@@ -412,7 +431,9 @@ class UserViewSet(viewsets.ModelViewSet):
         zone_ids = request.data.get("zone_ids", [])
         role = Role.objects.filter(slug=role_slug).first()
         if not role:
-            return Response({"error": True, "message": "Role not found."}, status=status.HTTP_404_NOT_FOUND)
+            return Response(
+                {"error": True, "message": "Role not found."}, status=status.HTTP_404_NOT_FOUND
+            )
         UserRoleAssignment.objects.filter(user=user).delete()
         UserRoleAssignment.objects.create(
             user=user, role=role, assigned_by=request.user, zone_ids=zone_ids
