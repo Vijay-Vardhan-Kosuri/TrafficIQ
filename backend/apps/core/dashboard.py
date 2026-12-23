@@ -1,4 +1,5 @@
 """Centralized Traffic Monitoring Dashboard API aggregating live DB records."""
+
 from django.db.models import Avg
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -51,8 +52,9 @@ class DashboardOverviewView(APIView):
         congested_cameras = active_congestion.values("camera_id").distinct().count()
         normal_cameras = max(0, total_cameras - congested_cameras)
         critical_locations = list(
-            active_congestion.filter(severity__in=["heavy", "severe"])
-            .values("camera__id", "camera__camera_code", "camera__name", "severity", "density_score")[:6]
+            active_congestion.filter(severity__in=["heavy", "severe"]).values(
+                "camera__id", "camera__camera_code", "camera__name", "severity", "density_score"
+            )[:6]
         )
 
         measurable_speeds = congestion_qs.filter(speed_measurable=True, avg_speed_kmh__isnull=False)
@@ -60,7 +62,11 @@ class DashboardOverviewView(APIView):
 
         recent_density = list(
             density_qs.order_by("-interval_start")[:12].values(
-                "camera__camera_code", "density_score", "density_level", "vehicle_count", "interval_start"
+                "camera__camera_code",
+                "density_score",
+                "density_level",
+                "vehicle_count",
+                "interval_start",
             )
         )
         recent_activity = list(
@@ -79,22 +85,37 @@ class DashboardOverviewView(APIView):
                     "current_avg_density": round(avg_density, 2),
                     "congested_roads": congested_cameras,
                     "normal_roads": normal_cameras,
-                    "open_incidents": incidents_qs.filter(status__in=["open", "investigating"]).count(),
+                    "open_incidents": incidents_qs.filter(
+                        status__in=["open", "investigating"]
+                    ).count(),
                     "pending_signal_recommendations": signals_qs.filter(status="pending").count(),
-                    "average_vehicle_speed_kmh": round(avg_speed, 1) if avg_speed is not None else None,
+                    "average_vehicle_speed_kmh": round(avg_speed, 1)
+                    if avg_speed is not None
+                    else None,
                     "total_zones": TrafficZone.objects.filter(is_active=True).count(),
                 },
                 "critical_locations": critical_locations,
                 "recent_density": recent_density,
                 "latest_predictions": list(
                     predictions_qs.order_by("-created_at")[:5].values(
-                        "id", "camera__camera_code", "horizon_minutes", "predicted_density", "congestion_probability", "expected_condition"
+                        "id",
+                        "camera__camera_code",
+                        "horizon_minutes",
+                        "predicted_density",
+                        "congestion_probability",
+                        "expected_condition",
                     )
                 ),
                 "pending_recommendations": list(
                     signals_qs.filter(status="pending")
                     .order_by("-created_at")[:5]
-                    .values("id", "signal_config__intersection_name", "congestion_severity", "expected_benefit", "created_at")
+                    .values(
+                        "id",
+                        "signal_config__intersection_name",
+                        "congestion_severity",
+                        "expected_benefit",
+                        "created_at",
+                    )
                 ),
                 "recent_activity": recent_activity,
             }
