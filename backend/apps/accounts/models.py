@@ -1,4 +1,5 @@
 """User, LoginHistory, and verification/reset token models for TrafficIQ."""
+
 import secrets
 from datetime import timedelta
 
@@ -87,13 +88,17 @@ class User(AbstractBaseUser, PermissionsMixin, TimeStampedModel):
         self.locked_until = None
         if ip_address:
             self.last_login_ip = ip_address
-        self.save(update_fields=["failed_login_attempts", "locked_until", "last_login_ip", "updated_at"])
+        self.save(
+            update_fields=["failed_login_attempts", "locked_until", "last_login_ip", "updated_at"]
+        )
 
 
 class LoginHistory(TimeStampedModel):
     """Audit trail of login attempts."""
 
-    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="login_history")
+    user = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name="login_history"
+    )
     email_attempted = models.EmailField(db_index=True)
     ip_address = models.GenericIPAddressField(null=True, blank=True)
     user_agent = models.CharField(max_length=255, blank=True)
@@ -132,7 +137,9 @@ class PasswordResetToken(TimeStampedModel):
 class EmailVerificationToken(TimeStampedModel):
     """One-time token for email verification."""
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="email_verification_tokens")
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name="email_verification_tokens"
+    )
     token = models.CharField(max_length=128, unique=True, db_index=True)
     expires_at = models.DateTimeField()
     verified_at = models.DateTimeField(null=True, blank=True)
