@@ -33,7 +33,8 @@ export const DashboardPage: React.FC = () => {
         <div>
           <h1 className="tiq-page-title">Traffic Operations Dashboard</h1>
           <p className="tiq-page-subtitle">
-            Real-time corridor telemetry, AI vehicle analytics, congestion alerts, and signal optimization queue.
+            Real-time corridor telemetry, AI vehicle analytics, congestion alerts, and signal
+            optimization queue.
           </p>
         </div>
         <button type="button" className="tiq-btn tiq-btn-secondary" onClick={() => refetch()}>
@@ -119,13 +120,18 @@ export const DashboardPage: React.FC = () => {
                   {data.critical_locations.map((loc: any) => (
                     <tr key={loc.camera__id}>
                       <td>
-                        <Link to={`/cameras/${loc.camera__id}`} style={{ color: "var(--accent-primary)", fontWeight: 600 }}>
+                        <Link
+                          to={`/cameras/${loc.camera__id}`}
+                          style={{ color: "var(--accent-primary)", fontWeight: 600 }}
+                        >
                           {loc.camera__camera_code}
                         </Link>
                       </td>
                       <td>{loc.camera__name}</td>
                       <td>{loc.density_score}</td>
-                      <td><StatusBadge value={loc.severity} /></td>
+                      <td>
+                        <StatusBadge value={loc.severity} />
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -144,7 +150,9 @@ export const DashboardPage: React.FC = () => {
             </Link>
           </div>
           {(data?.pending_recommendations || []).length === 0 ? (
-            <p style={{ color: "var(--text-secondary)", fontSize: "0.88rem" }}>No pending signal recommendations.</p>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.88rem" }}>
+              No pending signal recommendations.
+            </p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {data.pending_recommendations.map((rec: any) => (
@@ -162,8 +170,12 @@ export const DashboardPage: React.FC = () => {
                   }}
                 >
                   <div>
-                    <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>{rec.signal_config__intersection_name}</div>
-                    <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>{rec.expected_benefit}</div>
+                    <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>
+                      {rec.signal_config__intersection_name}
+                    </div>
+                    <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+                      {rec.expected_benefit}
+                    </div>
                   </div>
                   <Link to={`/signals/${rec.id}`} className="tiq-btn tiq-btn-primary tiq-btn-sm">
                     Inspect
@@ -177,7 +189,10 @@ export const DashboardPage: React.FC = () => {
         <div className="tiq-card">
           <div className="tiq-card-header">
             <h2 className="tiq-card-title">Recent Operational Activity</h2>
-            <Link to="/admin/audit-logs" style={{ fontSize: "0.82rem", color: "var(--accent-primary)" }}>
+            <Link
+              to="/admin/audit-logs"
+              style={{ fontSize: "0.82rem", color: "var(--accent-primary)" }}
+            >
               Audit Trail →
             </Link>
           </div>
@@ -193,9 +208,13 @@ export const DashboardPage: React.FC = () => {
               <tbody>
                 {(data?.recent_activity || []).map((act: any) => (
                   <tr key={act.id}>
-                    <td style={{ fontFamily: "var(--font-mono)", fontSize: "0.8rem" }}>{act.action}</td>
+                    <td style={{ fontFamily: "var(--font-mono)", fontSize: "0.8rem" }}>
+                      {act.action}
+                    </td>
                     <td>{act.user_email || "System"}</td>
-                    <td><StatusBadge value={act.status} /></td>
+                    <td>
+                      <StatusBadge value={act.status} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
