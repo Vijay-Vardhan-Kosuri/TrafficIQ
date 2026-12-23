@@ -1,4 +1,5 @@
 """Celery application configuration for TrafficIQ."""
+
 import os
 
 from celery import Celery
