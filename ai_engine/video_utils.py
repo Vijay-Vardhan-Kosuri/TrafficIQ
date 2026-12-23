@@ -1,4 +1,5 @@
 """Video generation & frame processing utilities for TrafficIQ."""
+
 from pathlib import Path
 
 import cv2
@@ -46,7 +47,9 @@ def generate_synthetic_traffic_video(
             v[0] = (v[0] + v[4]) % (width + 40)
             x = v[0] - 40
             if x + v[2] > 0 and x < width:
-                cv2.rectangle(frame, (max(0, x), v[1]), (min(width - 1, x + v[2]), v[1] + v[3]), v[5], -1)
+                cv2.rectangle(
+                    frame, (max(0, x), v[1]), (min(width - 1, x + v[2]), v[1] + v[3]), v[5], -1
+                )
         writer.write(frame)
 
     writer.release()
