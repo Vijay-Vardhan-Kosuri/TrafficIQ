@@ -1,4 +1,5 @@
 """RBAC API views for managing roles, permissions, and assignments."""
+
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -119,5 +120,9 @@ class UserRoleAssignmentViewSet(viewsets.ModelViewSet):
             action="user.role_assigned",
             resource_type="UserRoleAssignment",
             resource_id=assignment.id,
-            metadata={"user_id": str(assignment.user_id), "role": assignment.role.slug, "zone_ids": assignment.zone_ids},
+            metadata={
+                "user_id": str(assignment.user_id),
+                "role": assignment.role.slug,
+                "zone_ids": assignment.zone_ids,
+            },
         )
