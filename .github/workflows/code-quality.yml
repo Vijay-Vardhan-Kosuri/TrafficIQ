@@ -19,8 +19,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
       - name: Python Ruff format & lint check
         run: |
           pip install ruff mypy
@@ -29,6 +27,6 @@ jobs:
       - name: Frontend Prettier & ESLint check
         working-directory: frontend
         run: |
-          npm ci
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
           npm run lint
           npm run format:check
