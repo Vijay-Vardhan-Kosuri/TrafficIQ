@@ -28,9 +28,16 @@ export const DetectionsPage: React.FC = () => {
       <div className="tiq-page-header">
         <div>
           <h1 className="tiq-page-title">Vehicle Detection & Classification</h1>
-          <p className="tiq-page-subtitle">Bounding box detections, confidence scores, and deduplicated multi-frame tracking.</p>
+          <p className="tiq-page-subtitle">
+            Bounding box detections, confidence scores, and deduplicated multi-frame tracking.
+          </p>
         </div>
-        <select className="tiq-select" value={vehicleClass} onChange={(e) => setVehicleClass(e.target.value)} style={{ width: 180 }}>
+        <select
+          className="tiq-select"
+          value={vehicleClass}
+          onChange={(e) => setVehicleClass(e.target.value)}
+          style={{ width: 180 }}
+        >
           <option value="">All Vehicle Classes</option>
           <option value="car">Car</option>
           <option value="motorcycle">Motorcycle</option>
@@ -41,7 +48,11 @@ export const DetectionsPage: React.FC = () => {
       </div>
 
       <div className="tiq-grid tiq-grid-4" style={{ marginBottom: 20 }}>
-        <StatCard label="Unique Tracked Vehicles" value={stats?.unique_tracked_vehicles ?? 0} tone="teal" />
+        <StatCard
+          label="Unique Tracked Vehicles"
+          value={stats?.unique_tracked_vehicles ?? 0}
+          tone="teal"
+        />
         <StatCard label="Total Frame Detections" value={stats?.total_frame_detections ?? 0} />
         <StatCard label="Vehicle Categories" value={byClass.length} />
         <StatCard
@@ -52,7 +63,9 @@ export const DetectionsPage: React.FC = () => {
       </div>
 
       <div className="tiq-card" style={{ marginBottom: 20 }}>
-        <h2 className="tiq-card-title" style={{ marginBottom: 14 }}>Detections by Vehicle Class</h2>
+        <h2 className="tiq-card-title" style={{ marginBottom: 14 }}>
+          Detections by Vehicle Class
+        </h2>
         <div style={{ height: 240 }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={byClass}>
@@ -67,7 +80,9 @@ export const DetectionsPage: React.FC = () => {
       </div>
 
       <div className="tiq-card">
-        <h2 className="tiq-card-title" style={{ marginBottom: 14 }}>Detection Log</h2>
+        <h2 className="tiq-card-title" style={{ marginBottom: 14 }}>
+          Detection Log
+        </h2>
         {isLoading ? (
           <div>Loading detections...</div>
         ) : (
@@ -88,11 +103,16 @@ export const DetectionsPage: React.FC = () => {
                   <tr key={d.id}>
                     <td>{d.camera_code || "-"}</td>
                     <td>#{d.tracker_id ?? "-"}</td>
-                    <td style={{ textTransform: "capitalize", fontWeight: 600 }}>{d.vehicle_class}</td>
+                    <td style={{ textTransform: "capitalize", fontWeight: 600 }}>
+                      {d.vehicle_class}
+                    </td>
                     <td>{(d.confidence * 100).toFixed(1)}%</td>
-                    <td>{d.frame_number} ({d.timestamp_sec}s)</td>
+                    <td>
+                      {d.frame_number} ({d.timestamp_sec}s)
+                    </td>
                     <td style={{ fontFamily: "var(--font-mono)", fontSize: "0.78rem" }}>
-                      {Math.round(d.bbox_x)}, {Math.round(d.bbox_y)}, {Math.round(d.bbox_w)}, {Math.round(d.bbox_h)}
+                      {Math.round(d.bbox_x)}, {Math.round(d.bbox_y)}, {Math.round(d.bbox_w)},{" "}
+                      {Math.round(d.bbox_h)}
                     </td>
                   </tr>
                 ))}
