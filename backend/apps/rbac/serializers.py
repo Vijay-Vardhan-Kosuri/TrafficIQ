@@ -1,4 +1,5 @@
 """Serializers for RBAC roles, permissions, and user role assignments."""
+
 from rest_framework import serializers
 
 from apps.rbac.models import Permission, Role, RolePermission, UserRoleAssignment
@@ -72,5 +73,14 @@ class UserRoleAssignmentSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = UserRoleAssignment
-        fields = ["id", "user", "role", "role_name", "role_slug", "zone_ids", "assigned_by", "created_at"]
+        fields = [
+            "id",
+            "user",
+            "role",
+            "role_name",
+            "role_slug",
+            "zone_ids",
+            "assigned_by",
+            "created_at",
+        ]
         read_only_fields = ["assigned_by"]
