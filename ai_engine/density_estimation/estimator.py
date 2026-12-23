@@ -1,4 +1,5 @@
 """Traffic density estimation using configurable thresholds."""
+
 from dataclasses import dataclass
 
 
