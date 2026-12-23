@@ -19,7 +19,9 @@ export const PermissionsPage: React.FC = () => {
       <div className="tiq-page-header">
         <div>
           <h1 className="tiq-page-title">Permission Catalog</h1>
-          <p className="tiq-page-subtitle">Granular backend-enforced permissions across TrafficIQ modules.</p>
+          <p className="tiq-page-subtitle">
+            Granular backend-enforced permissions across TrafficIQ modules.
+          </p>
         </div>
         <input
           className="tiq-input"
