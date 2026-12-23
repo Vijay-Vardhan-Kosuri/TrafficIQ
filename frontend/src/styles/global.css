@@ -1,0 +1,293 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App Shell Layout: Fixed Sidebar + Independent Page Scrolling */
+.tiq-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+.tiq-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background-color: var(--bg-sidebar);
+  color: var(--text-on-sidebar);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid #15211f;
+}
+
+.tiq-main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.tiq-topbar {
+  height: var(--topbar-height);
+  flex-shrink: 0;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.tiq-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* Cards & Panels */
+.tiq-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+
+.tiq-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tiq-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Buttons */
+.tiq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.tiq-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tiq-btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+.tiq-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+
+.tiq-btn-secondary {
+  background-color: var(--bg-surface-muted);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.tiq-btn-secondary:hover:not(:disabled) {
+  background-color: var(--border-subtle);
+}
+
+.tiq-btn-danger {
+  background-color: var(--accent-crimson);
+  color: var(--text-on-accent);
+}
+.tiq-btn-danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.tiq-btn-amber {
+  background-color: var(--accent-amber);
+  color: var(--text-on-accent);
+}
+
+.tiq-btn-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+/* Form Controls */
+.tiq-input,
+.tiq-select,
+.tiq-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.tiq-input:focus,
+.tiq-select:focus,
+.tiq-textarea:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.tiq-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+/* Tables */
+.tiq-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tiq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.tiq-table th,
+.tiq-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tiq-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface-muted);
+}
+
+.tiq-table tr:hover td {
+  background-color: rgba(26, 107, 92, 0.04);
+}
+
+/* Badges */
+.tiq-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.tiq-badge-success {
+  background-color: var(--accent-sage-soft);
+  color: var(--accent-sage);
+}
+
+.tiq-badge-warning {
+  background-color: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+.tiq-badge-danger {
+  background-color: var(--accent-crimson-soft);
+  color: var(--accent-crimson);
+}
+
+.tiq-badge-neutral {
+  background-color: var(--bg-surface-muted);
+  color: var(--text-secondary);
+}
+
+/* Grid helpers */
+.tiq-grid {
+  display: grid;
+  gap: 16px;
+}
+.tiq-grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.tiq-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+}
+
+.tiq-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tiq-page-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tiq-page-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* Modal */
+.tiq-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(28, 43, 41, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.tiq-modal {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+}

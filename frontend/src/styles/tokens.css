@@ -1,0 +1,54 @@
+/* TrafficIQ Design System Tokens — Transportation Control Center Palette */
+/* Avoids blue, black, and white as dominant theme colors */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #f4f3ef;
+  --bg-surface: #faf9f6;
+  --bg-surface-muted: #eceae3;
+  --bg-sidebar: #1c2b29;
+  --bg-sidebar-hover: #273c39;
+  --bg-sidebar-active: #1a6b5c;
+
+  /* Borders */
+  --border-subtle: #e0ddd4;
+  --border-strong: #c9c4b8;
+
+  /* Text */
+  --text-primary: #232926;
+  --text-secondary: #56605a;
+  --text-muted: #7a837d;
+  --text-on-sidebar: #e8ebe9;
+  --text-on-sidebar-muted: #9eb0aa;
+  --text-on-accent: #faf9f6;
+
+  /* Brand & Semantic Accents */
+  --accent-primary: #1a6b5c;
+  --accent-primary-hover: #14574a;
+  --accent-primary-soft: #e1efe9;
+
+  --accent-amber: #c26d10;
+  --accent-amber-soft: #f9edd8;
+
+  --accent-crimson: #b83b2b;
+  --accent-crimson-soft: #f8e2df;
+
+  --accent-sage: #2e7d5b;
+  --accent-sage-soft: #e2f1ea;
+
+  --accent-ochre: #8c6d1f;
+  --accent-ochre-soft: #f4eed9;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --sidebar-width: 264px;
+  --topbar-height: 60px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(35, 41, 38, 0.05);
+  --shadow-md: 0 4px 12px rgba(35, 41, 38, 0.08);
+}

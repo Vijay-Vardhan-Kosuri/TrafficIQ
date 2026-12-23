@@ -1,0 +1,1 @@
+"""Traffic condition prediction application."""

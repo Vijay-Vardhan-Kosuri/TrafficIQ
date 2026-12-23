@@ -1,0 +1,1 @@
+"""TrafficIQ Django applications package."""
