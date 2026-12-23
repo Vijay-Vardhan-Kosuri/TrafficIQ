@@ -1,4 +1,5 @@
 """Vehicle detection module supporting YOLO and OpenCV computer vision backends."""
+
 import logging
 from dataclasses import dataclass
 from pathlib import Path
@@ -61,7 +62,9 @@ class VehicleDetector:
                     logger.info("Initialized YOLO vehicle detector from %s", self.model_path)
                     return
             except Exception as exc:
-                logger.warning("YOLO backend unavailable (%s); falling back to OpenCV CV detector.", exc)
+                logger.warning(
+                    "YOLO backend unavailable (%s); falling back to OpenCV CV detector.", exc
+                )
         self.backend = "opencv"
 
     @staticmethod
@@ -83,9 +86,7 @@ class VehicleDetector:
         lane = int(x_center // lane_width) + 1
         return max(1, min(num_lanes, lane))
 
-    def detect_frame(
-        self, frame: np.ndarray, num_lanes: int = 4
-    ) -> list[DetectionResult]:
+    def detect_frame(self, frame: np.ndarray, num_lanes: int = 4) -> list[DetectionResult]:
         """Detect and classify vehicles in a single BGR video frame."""
         if frame is None or frame.size == 0:
             return []
