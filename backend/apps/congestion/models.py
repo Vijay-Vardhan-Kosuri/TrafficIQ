@@ -1,4 +1,5 @@
 """CongestionEvent model."""
+
 from django.db import models
 
 from apps.cameras.models import Camera, RoadSegment
@@ -21,9 +22,15 @@ class CongestionEvent(TimeStampedModel):
 
     camera = models.ForeignKey(Camera, on_delete=models.CASCADE, related_name="congestion_events")
     road_segment = models.ForeignKey(
-        RoadSegment, on_delete=models.SET_NULL, null=True, blank=True, related_name="congestion_events"
+        RoadSegment,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="congestion_events",
     )
-    severity = models.CharField(max_length=20, choices=SEVERITY_CHOICES, default=SEVERITY_NORMAL, db_index=True)
+    severity = models.CharField(
+        max_length=20, choices=SEVERITY_CHOICES, default=SEVERITY_NORMAL, db_index=True
+    )
     density_score = models.FloatField()
     vehicle_accumulation = models.PositiveIntegerField(default=0)
     # Only populated when speed can be reliably measured from tracked movement
