@@ -1,4 +1,5 @@
 """Views & serializers for Traffic Density Analytics."""
+
 from django.db.models import Avg
 from rest_framework import serializers, viewsets
 from rest_framework.decorators import action
@@ -36,7 +37,9 @@ class TrafficDensitySerializer(serializers.ModelSerializer):
 
 
 class TrafficDensityViewSet(viewsets.ModelViewSet):
-    queryset = TrafficDensityRecord.objects.select_related("camera", "camera__zone", "road_segment").all()
+    queryset = TrafficDensityRecord.objects.select_related(
+        "camera", "camera__zone", "road_segment"
+    ).all()
     serializer_class = TrafficDensitySerializer
     permission_classes = [HasPermission]
     permission_map = {
