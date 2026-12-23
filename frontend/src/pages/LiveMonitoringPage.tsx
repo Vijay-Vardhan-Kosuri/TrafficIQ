@@ -24,10 +24,17 @@ export const LiveMonitoringPage: React.FC = () => {
       <div className="tiq-page-header">
         <div>
           <h1 className="tiq-page-title">Live Traffic Monitoring</h1>
-          <p className="tiq-page-subtitle">Real-time CCTV camera feeds, connection telemetry, and zone status.</p>
+          <p className="tiq-page-subtitle">
+            Real-time CCTV camera feeds, connection telemetry, and zone status.
+          </p>
         </div>
         <div style={{ display: "flex", gap: 10 }}>
-          <select className="tiq-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ width: 170 }}>
+          <select
+            className="tiq-select"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            style={{ width: 170 }}
+          >
             <option value="">All Statuses</option>
             <option value="online">Online</option>
             <option value="offline">Offline</option>
@@ -48,7 +55,9 @@ export const LiveMonitoringPage: React.FC = () => {
             <div key={cam.id} className="tiq-card">
               <div className="tiq-card-header">
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: "1rem" }}>{cam.camera_code} — {cam.name}</div>
+                  <div style={{ fontWeight: 700, fontSize: "1rem" }}>
+                    {cam.camera_code} — {cam.name}
+                  </div>
                   <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
                     {cam.zone_name} · {cam.location_description}
                   </div>
@@ -68,13 +77,17 @@ export const LiveMonitoringPage: React.FC = () => {
                   fontSize: "0.82rem",
                 }}
               >
-                <div>Stream Type: {cam.stream_type.toUpperCase()} · {cam.resolution} @ {cam.fps} FPS</div>
+                <div>
+                  Stream Type: {cam.stream_type.toUpperCase()} · {cam.resolution} @ {cam.fps} FPS
+                </div>
                 <div style={{ fontSize: "0.75rem", color: "#9eb0aa", marginTop: 6 }}>
                   {cam.masked_stream_url || "Upload / Local Feed Mode"}
                 </div>
               </div>
 
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div
+                style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
+              >
                 <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
                   Coords: {cam.latitude.toFixed(4)}, {cam.longitude.toFixed(4)}
                 </span>
