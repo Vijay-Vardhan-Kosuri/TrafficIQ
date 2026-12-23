@@ -65,10 +65,16 @@ export const CamerasPage: React.FC = () => {
       <div className="tiq-page-header">
         <div>
           <h1 className="tiq-page-title">CCTV Camera Management</h1>
-          <p className="tiq-page-subtitle">Register, monitor, and manage traffic cameras across control zones.</p>
+          <p className="tiq-page-subtitle">
+            Register, monitor, and manage traffic cameras across control zones.
+          </p>
         </div>
         <PermissionGate permission="cameras.manage">
-          <button type="button" className="tiq-btn tiq-btn-primary" onClick={() => setShowModal(true)}>
+          <button
+            type="button"
+            className="tiq-btn tiq-btn-primary"
+            onClick={() => setShowModal(true)}
+          >
             + Register Camera
           </button>
         </PermissionGate>
@@ -103,13 +109,20 @@ export const CamerasPage: React.FC = () => {
               <tbody>
                 {cameras.map((cam) => (
                   <tr key={cam.id}>
-                    <td style={{ fontFamily: "var(--font-mono)", fontWeight: 600 }}>{cam.camera_code}</td>
+                    <td style={{ fontFamily: "var(--font-mono)", fontWeight: 600 }}>
+                      {cam.camera_code}
+                    </td>
                     <td>{cam.name}</td>
                     <td>{cam.zone_name}</td>
                     <td>{cam.stream_type.toUpperCase()}</td>
-                    <td><StatusBadge value={cam.status} /></td>
+                    <td>
+                      <StatusBadge value={cam.status} />
+                    </td>
                     <td style={{ display: "flex", gap: 8 }}>
-                      <Link to={`/cameras/${cam.id}`} className="tiq-btn tiq-btn-secondary tiq-btn-sm">
+                      <Link
+                        to={`/cameras/${cam.id}`}
+                        className="tiq-btn tiq-btn-secondary tiq-btn-sm"
+                      >
                         Details
                       </Link>
                       <PermissionGate permission="cameras.manage">
@@ -136,42 +149,88 @@ export const CamerasPage: React.FC = () => {
         <div className="tiq-modal-backdrop">
           <div className="tiq-modal">
             <h2 style={{ marginTop: 0 }}>Register CCTV Camera</h2>
-            {error && <div style={{ color: "var(--accent-crimson)", marginBottom: 10, fontSize: "0.85rem" }}>{error}</div>}
-            <form onSubmit={handleCreate} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {error && (
+              <div
+                style={{ color: "var(--accent-crimson)", marginBottom: 10, fontSize: "0.85rem" }}
+              >
+                {error}
+              </div>
+            )}
+            <form
+              onSubmit={handleCreate}
+              style={{ display: "flex", flexDirection: "column", gap: 12 }}
+            >
               <div>
                 <label className="tiq-label">Camera Code</label>
-                <input className="tiq-input" value={form.camera_code} onChange={(e) => setForm({ ...form, camera_code: e.target.value })} placeholder="CAM-DT-09" required />
+                <input
+                  className="tiq-input"
+                  value={form.camera_code}
+                  onChange={(e) => setForm({ ...form, camera_code: e.target.value })}
+                  placeholder="CAM-DT-09"
+                  required
+                />
               </div>
               <div>
                 <label className="tiq-label">Camera Name</label>
-                <input className="tiq-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+                <input
+                  className="tiq-input"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  required
+                />
               </div>
               <div>
                 <label className="tiq-label">Traffic Zone</label>
-                <select className="tiq-select" value={form.zone} onChange={(e) => setForm({ ...form, zone: e.target.value })} required>
+                <select
+                  className="tiq-select"
+                  value={form.zone}
+                  onChange={(e) => setForm({ ...form, zone: e.target.value })}
+                  required
+                >
                   <option value="">Select Zone</option>
                   {zones.map((z) => (
-                    <option key={z.id} value={z.id}>{z.code} - {z.name}</option>
+                    <option key={z.id} value={z.id}>
+                      {z.code} - {z.name}
+                    </option>
                   ))}
                 </select>
               </div>
               <div>
                 <label className="tiq-label">Location Description</label>
-                <input className="tiq-input" value={form.location_description} onChange={(e) => setForm({ ...form, location_description: e.target.value })} required />
+                <input
+                  className="tiq-input"
+                  value={form.location_description}
+                  onChange={(e) => setForm({ ...form, location_description: e.target.value })}
+                  required
+                />
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <div>
                   <label className="tiq-label">Latitude</label>
-                  <input className="tiq-input" value={form.latitude} onChange={(e) => setForm({ ...form, latitude: e.target.value })} required />
+                  <input
+                    className="tiq-input"
+                    value={form.latitude}
+                    onChange={(e) => setForm({ ...form, latitude: e.target.value })}
+                    required
+                  />
                 </div>
                 <div>
                   <label className="tiq-label">Longitude</label>
-                  <input className="tiq-input" value={form.longitude} onChange={(e) => setForm({ ...form, longitude: e.target.value })} required />
+                  <input
+                    className="tiq-input"
+                    value={form.longitude}
+                    onChange={(e) => setForm({ ...form, longitude: e.target.value })}
+                    required
+                  />
                 </div>
               </div>
               <div>
                 <label className="tiq-label">Stream Type</label>
-                <select className="tiq-select" value={form.stream_type} onChange={(e) => setForm({ ...form, stream_type: e.target.value })}>
+                <select
+                  className="tiq-select"
+                  value={form.stream_type}
+                  onChange={(e) => setForm({ ...form, stream_type: e.target.value })}
+                >
                   <option value="rtsp">RTSP Stream</option>
                   <option value="upload">Uploaded Video</option>
                   <option value="webcam">Development Webcam</option>
@@ -179,11 +238,26 @@ export const CamerasPage: React.FC = () => {
               </div>
               <div>
                 <label className="tiq-label">Stream URL (stored securely, masked on read)</label>
-                <input className="tiq-input" value={form.stream_url} onChange={(e) => setForm({ ...form, stream_url: e.target.value })} placeholder="rtsp://user:pass@10.24.12.25:554/stream" />
+                <input
+                  className="tiq-input"
+                  value={form.stream_url}
+                  onChange={(e) => setForm({ ...form, stream_url: e.target.value })}
+                  placeholder="rtsp://user:pass@10.24.12.25:554/stream"
+                />
               </div>
               <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 8 }}>
-                <button type="button" className="tiq-btn tiq-btn-secondary" onClick={() => setShowModal(false)}>Cancel</button>
-                <button type="submit" className="tiq-btn tiq-btn-primary" disabled={createMutation.isPending}>
+                <button
+                  type="button"
+                  className="tiq-btn tiq-btn-secondary"
+                  onClick={() => setShowModal(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="tiq-btn tiq-btn-primary"
+                  disabled={createMutation.isPending}
+                >
                   {createMutation.isPending ? "Saving..." : "Save Camera"}
                 </button>
               </div>
