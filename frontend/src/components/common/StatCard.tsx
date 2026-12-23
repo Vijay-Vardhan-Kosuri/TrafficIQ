@@ -27,13 +27,30 @@ export const StatCard: React.FC<StatCardProps> = ({ label, value, sublabel, tone
         gap: 6,
       }}
     >
-      <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.03em" }}>
+      <span
+        style={{
+          fontSize: "0.78rem",
+          fontWeight: 600,
+          color: "var(--text-secondary)",
+          textTransform: "uppercase",
+          letterSpacing: "0.03em",
+        }}
+      >
         {label}
       </span>
-      <span style={{ fontSize: "1.65rem", fontWeight: 700, color: "var(--text-primary)", fontFamily: "var(--font-mono)" }}>
+      <span
+        style={{
+          fontSize: "1.65rem",
+          fontWeight: 700,
+          color: "var(--text-primary)",
+          fontFamily: "var(--font-mono)",
+        }}
+      >
         {value}
       </span>
-      {sublabel && <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>{sublabel}</span>}
+      {sublabel && (
+        <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>{sublabel}</span>
+      )}
     </div>
   );
 };
