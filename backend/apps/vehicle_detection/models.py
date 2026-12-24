@@ -1,4 +1,5 @@
 """MLModelVersion, VehicleTrack, and VehicleDetection models."""
+
 from django.db import models
 
 from apps.cameras.models import Camera
@@ -46,9 +47,13 @@ class VehicleTrack(TimeStampedModel):
     ]
 
     job = models.ForeignKey(VideoProcessingJob, on_delete=models.CASCADE, related_name="tracks")
-    camera = models.ForeignKey(Camera, on_delete=models.SET_NULL, null=True, blank=True, related_name="vehicle_tracks")
+    camera = models.ForeignKey(
+        Camera, on_delete=models.SET_NULL, null=True, blank=True, related_name="vehicle_tracks"
+    )
     tracker_id = models.PositiveIntegerField(db_index=True)
-    vehicle_class = models.CharField(max_length=20, choices=VEHICLE_CLASSES, default="car", db_index=True)
+    vehicle_class = models.CharField(
+        max_length=20, choices=VEHICLE_CLASSES, default="car", db_index=True
+    )
     first_frame = models.PositiveIntegerField(default=0)
     last_frame = models.PositiveIntegerField(default=0)
     avg_confidence = models.FloatField(default=0.0)
@@ -65,14 +70,20 @@ class VehicleDetection(TimeStampedModel):
     """Individual frame-level vehicle detection bounding box & classification."""
 
     job = models.ForeignKey(VideoProcessingJob, on_delete=models.CASCADE, related_name="detections")
-    camera = models.ForeignKey(Camera, on_delete=models.SET_NULL, null=True, blank=True, related_name="detections")
-    track = models.ForeignKey(VehicleTrack, on_delete=models.SET_NULL, null=True, blank=True, related_name="detections")
+    camera = models.ForeignKey(
+        Camera, on_delete=models.SET_NULL, null=True, blank=True, related_name="detections"
+    )
+    track = models.ForeignKey(
+        VehicleTrack, on_delete=models.SET_NULL, null=True, blank=True, related_name="detections"
+    )
     model_version = models.ForeignKey(
         MLModelVersion, on_delete=models.SET_NULL, null=True, blank=True, related_name="detections"
     )
     frame_number = models.PositiveIntegerField(db_index=True)
     timestamp_sec = models.FloatField(default=0.0)
-    vehicle_class = models.CharField(max_length=20, choices=VehicleTrack.VEHICLE_CLASSES, db_index=True)
+    vehicle_class = models.CharField(
+        max_length=20, choices=VehicleTrack.VEHICLE_CLASSES, db_index=True
+    )
     confidence = models.FloatField()
     bbox_x = models.FloatField()
     bbox_y = models.FloatField()
