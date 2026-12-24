@@ -1,4 +1,5 @@
 """Views & serializers for Intelligent Signal Optimization & Human-in-the-Loop Approval."""
+
 from django.utils import timezone
 from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
@@ -45,7 +46,9 @@ class SignalConfigurationSerializer(serializers.ModelSerializer):
 
 
 class SignalRecommendationSerializer(serializers.ModelSerializer):
-    intersection_name = serializers.CharField(source="signal_config.intersection_name", read_only=True)
+    intersection_name = serializers.CharField(
+        source="signal_config.intersection_name", read_only=True
+    )
     controller_id = serializers.CharField(source="signal_config.controller_id", read_only=True)
     zone_name = serializers.CharField(source="signal_config.zone.name", read_only=True)
     reviewed_by_email = serializers.CharField(source="reviewed_by.email", read_only=True)
@@ -152,13 +155,19 @@ class SignalRecommendationViewSet(viewsets.ModelViewSet):
             )
 
         latest_density = (
-            TrafficDensityRecord.objects.filter(camera=sig_cfg.camera).first() if sig_cfg.camera else None
+            TrafficDensityRecord.objects.filter(camera=sig_cfg.camera).first()
+            if sig_cfg.camera
+            else None
         )
         latest_cong = (
-            CongestionEvent.objects.filter(camera=sig_cfg.camera).first() if sig_cfg.camera else None
+            CongestionEvent.objects.filter(camera=sig_cfg.camera).first()
+            if sig_cfg.camera
+            else None
         )
         latest_pred = (
-            TrafficPrediction.objects.filter(camera=sig_cfg.camera).first() if sig_cfg.camera else None
+            TrafficPrediction.objects.filter(camera=sig_cfg.camera).first()
+            if sig_cfg.camera
+            else None
         )
 
         density_score = latest_density.density_score if latest_density else 48.0
@@ -232,7 +241,9 @@ class SignalRecommendationViewSet(viewsets.ModelViewSet):
     def approve(self, request, pk=None):
         rec = self.get_object()
         if rec.status == SignalRecommendation.STATUS_APPROVED:
-            return Response({"error": True, "message": "Recommendation is already approved."}, status=400)
+            return Response(
+                {"error": True, "message": "Recommendation is already approved."}, status=400
+            )
         notes = request.data.get("notes", "")
         sig_cfg = rec.signal_config
         prev_cfg = {
@@ -243,8 +254,12 @@ class SignalRecommendationViewSet(viewsets.ModelViewSet):
             "priority_lane": sig_cfg.priority_lane,
         }
         new_cfg = rec.recommended_config
-        sig_cfg.green_duration_sec = int(new_cfg.get("green_duration_sec", sig_cfg.green_duration_sec))
-        sig_cfg.yellow_duration_sec = int(new_cfg.get("yellow_duration_sec", sig_cfg.yellow_duration_sec))
+        sig_cfg.green_duration_sec = int(
+            new_cfg.get("green_duration_sec", sig_cfg.green_duration_sec)
+        )
+        sig_cfg.yellow_duration_sec = int(
+            new_cfg.get("yellow_duration_sec", sig_cfg.yellow_duration_sec)
+        )
         sig_cfg.red_duration_sec = int(new_cfg.get("red_duration_sec", sig_cfg.red_duration_sec))
         sig_cfg.cycle_length_sec = int(new_cfg.get("cycle_length_sec", sig_cfg.cycle_length_sec))
         sig_cfg.priority_lane = new_cfg.get("priority_lane", sig_cfg.priority_lane)
