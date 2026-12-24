@@ -1,4 +1,5 @@
 """Read-only Audit Log API views."""
+
 from rest_framework import serializers, viewsets
 
 from apps.audit.models import AuditLog

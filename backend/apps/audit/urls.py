@@ -1,4 +1,5 @@
 """URL routing for Audit Logs."""
+
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
