@@ -1,4 +1,5 @@
 """Serializers for Authentication and User Management."""
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
@@ -101,7 +102,9 @@ class AdminUserCreateSerializer(serializers.ModelSerializer):
 
     password = serializers.CharField(write_only=True, min_length=8)
     role_slug = serializers.CharField(write_only=True, required=False, default="traffic_operator")
-    zone_ids = serializers.ListField(child=serializers.CharField(), write_only=True, required=False, default=list)
+    zone_ids = serializers.ListField(
+        child=serializers.CharField(), write_only=True, required=False, default=list
+    )
 
     class Meta:
         model = User
@@ -168,4 +171,12 @@ class PasswordResetConfirmSerializer(serializers.Serializer):
 class LoginHistorySerializer(serializers.ModelSerializer):
     class Meta:
         model = LoginHistory
-        fields = ["id", "email_attempted", "ip_address", "user_agent", "success", "failure_reason", "created_at"]
+        fields = [
+            "id",
+            "email_attempted",
+            "ip_address",
+            "user_agent",
+            "success",
+            "failure_reason",
+            "created_at",
+        ]
