@@ -1,4 +1,5 @@
 """Seed definitions for TrafficIQ RBAC roles and granular permissions."""
+
 from apps.rbac.models import Permission, Role, RolePermission
 
 PERMISSIONS_CATALOG = [

@@ -1,4 +1,5 @@
 """Role-Based Access Control models with permission inheritance and zone scoping."""
+
 from django.conf import settings
 from django.db import models
 
@@ -64,7 +65,9 @@ class RolePermission(TimeStampedModel):
     """Mapping between Role and Permission."""
 
     role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name="role_permissions")
-    permission = models.ForeignKey(Permission, on_delete=models.CASCADE, related_name="permission_roles")
+    permission = models.ForeignKey(
+        Permission, on_delete=models.CASCADE, related_name="permission_roles"
+    )
 
     class Meta:
         db_table = "tiq_role_permissions"
