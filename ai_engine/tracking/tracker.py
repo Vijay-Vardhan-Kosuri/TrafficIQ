@@ -1,4 +1,5 @@
 """Multi-frame IoU & Centroid vehicle tracker preventing duplicate counting."""
+
 import math
 from collections import Counter
 from dataclasses import dataclass, field
@@ -32,9 +33,7 @@ class TrackState:
             return 0.0
         return round(sum(self.confidences) / len(self.confidences), 4)
 
-    def estimate_speed_kmh(
-        self, fps: float, meters_per_pixel: float | None = None
-    ) -> float | None:
+    def estimate_speed_kmh(self, fps: float, meters_per_pixel: float | None = None) -> float | None:
         """
         Estimate speed only when calibration (meters_per_pixel) is known
         and at least 2 observations exist; otherwise return None.
@@ -75,7 +74,9 @@ def compute_iou(
 class CentroidIOUTracker:
     """Associates detections across consecutive frames using IoU and centroid proximity."""
 
-    def __init__(self, iou_threshold: float = 0.25, max_distance: float = 75.0, max_missed: int = 12):
+    def __init__(
+        self, iou_threshold: float = 0.25, max_distance: float = 75.0, max_missed: int = 12
+    ):
         self.iou_threshold = iou_threshold
         self.max_distance = max_distance
         self.max_missed = max_missed
