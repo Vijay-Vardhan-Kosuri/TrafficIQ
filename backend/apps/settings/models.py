@@ -1,4 +1,5 @@
 """Configurable system settings for TrafficIQ thresholds and policies."""
+
 from django.conf import settings
 from django.db import models
 
@@ -21,7 +22,9 @@ class SystemSetting(TimeStampedModel):
 
     key = models.CharField(max_length=120, unique=True, db_index=True)
     value = models.JSONField(default=dict)
-    category = models.CharField(max_length=40, choices=CATEGORY_CHOICES, default="general", db_index=True)
+    category = models.CharField(
+        max_length=40, choices=CATEGORY_CHOICES, default="general", db_index=True
+    )
     description = models.TextField(blank=True)
     updated_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -47,7 +50,13 @@ DEFAULT_SYSTEM_SETTINGS = {
     },
     "congestion.thresholds": {
         "category": "congestion",
-        "value": {"slow_density": 35, "heavy_density": 60, "severe_density": 80, "slow_speed_kmh": 28, "heavy_speed_kmh": 15},
+        "value": {
+            "slow_density": 35,
+            "heavy_density": 60,
+            "severe_density": 80,
+            "slow_speed_kmh": 28,
+            "heavy_speed_kmh": 15,
+        },
         "description": "Congestion classification thresholds based on density and speed.",
     },
     "detection.confidence_threshold": {
@@ -62,7 +71,13 @@ DEFAULT_SYSTEM_SETTINGS = {
     },
     "signals.constraints": {
         "category": "signals",
-        "value": {"min_green_sec": 15, "max_green_sec": 90, "min_red_sec": 15, "max_red_sec": 120, "require_human_approval": True},
+        "value": {
+            "min_green_sec": 15,
+            "max_green_sec": 90,
+            "min_red_sec": 15,
+            "max_red_sec": 120,
+            "require_human_approval": True,
+        },
         "description": "Safety constraints for signal timing recommendations.",
     },
     "retention.policy": {
