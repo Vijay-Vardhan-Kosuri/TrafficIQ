@@ -1,4 +1,5 @@
 """TrafficDensityRecord model."""
+
 from django.db import models
 
 from apps.cameras.models import Camera, RoadSegment
@@ -22,14 +23,24 @@ class TrafficDensityRecord(TimeStampedModel):
 
     camera = models.ForeignKey(Camera, on_delete=models.CASCADE, related_name="density_records")
     road_segment = models.ForeignKey(
-        RoadSegment, on_delete=models.SET_NULL, null=True, blank=True, related_name="density_records"
+        RoadSegment,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="density_records",
     )
     job = models.ForeignKey(
-        VideoProcessingJob, on_delete=models.SET_NULL, null=True, blank=True, related_name="density_records"
+        VideoProcessingJob,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="density_records",
     )
     vehicle_count = models.PositiveIntegerField(default=0)
     density_score = models.FloatField(help_text="Normalized traffic density score (0-100)")
-    density_level = models.CharField(max_length=20, choices=DENSITY_LEVELS, default=LEVEL_LOW, db_index=True)
+    density_level = models.CharField(
+        max_length=20, choices=DENSITY_LEVELS, default=LEVEL_LOW, db_index=True
+    )
     lane_densities = models.JSONField(default=dict, blank=True)
     interval_start = models.DateTimeField(db_index=True)
     interval_end = models.DateTimeField()
