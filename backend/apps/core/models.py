@@ -1,4 +1,5 @@
 """Base abstract models for TrafficIQ."""
+
 import uuid
 
 from django.db import models
