@@ -1,4 +1,5 @@
 """Serializers for VideoUpload and VideoProcessingJob."""
+
 from pathlib import Path
 
 from django.conf import settings
