@@ -1,4 +1,5 @@
 """Root URL configuration for TrafficIQ backend."""
+
 from apps.core.dashboard import DashboardOverviewView
 from apps.core.views import HealthCheckView
 from django.conf import settings
