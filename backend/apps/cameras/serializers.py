@@ -1,4 +1,5 @@
 """Serializers for TrafficZones, RoadSegments, Cameras, and Health Logs."""
+
 import hashlib
 
 from rest_framework import serializers
@@ -50,7 +51,16 @@ class RoadSegmentSerializer(serializers.ModelSerializer):
 class CameraHealthLogSerializer(serializers.ModelSerializer):
     class Meta:
         model = CameraHealthLog
-        fields = ["id", "camera", "status", "latency_ms", "packet_loss_pct", "frame_drop_rate", "notes", "created_at"]
+        fields = [
+            "id",
+            "camera",
+            "status",
+            "latency_ms",
+            "packet_loss_pct",
+            "frame_drop_rate",
+            "notes",
+            "created_at",
+        ]
 
 
 class CameraSerializer(serializers.ModelSerializer):
@@ -94,21 +104,35 @@ class CameraSerializer(serializers.ModelSerializer):
         }
 
     def validate(self, attrs):
-        stream_type = attrs.get("stream_type", getattr(self.instance, "stream_type", Camera.STREAM_RTSP))
+        stream_type = attrs.get(
+            "stream_type", getattr(self.instance, "stream_type", Camera.STREAM_RTSP)
+        )
         stream_url = attrs.get("stream_url", getattr(self.instance, "stream_url", ""))
         if stream_type == Camera.STREAM_RTSP and stream_url:
-            if not (stream_url.startswith("rtsp://") or stream_url.startswith("rtsps://") or stream_url.startswith("http")):
-                raise serializers.ValidationError({"stream_url": "RTSP camera stream_url must start with rtsp://, rtsps://, or http(s)://."})
+            if not (
+                stream_url.startswith("rtsp://")
+                or stream_url.startswith("rtsps://")
+                or stream_url.startswith("http")
+            ):
+                raise serializers.ValidationError(
+                    {
+                        "stream_url": "RTSP camera stream_url must start with rtsp://, rtsps://, or http(s)://."
+                    }
+                )
         return attrs
 
     def create(self, validated_data):
         raw_pw = validated_data.pop("stream_password", "")
         if raw_pw:
-            validated_data["stream_password_encrypted"] = hashlib.sha256(raw_pw.encode()).hexdigest()
+            validated_data["stream_password_encrypted"] = hashlib.sha256(
+                raw_pw.encode()
+            ).hexdigest()
         return super().create(validated_data)
 
     def update(self, instance, validated_data):
         raw_pw = validated_data.pop("stream_password", None)
         if raw_pw:
-            validated_data["stream_password_encrypted"] = hashlib.sha256(raw_pw.encode()).hexdigest()
+            validated_data["stream_password_encrypted"] = hashlib.sha256(
+                raw_pw.encode()
+            ).hexdigest()
         return super().update(instance, validated_data)
