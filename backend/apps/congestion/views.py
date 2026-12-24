@@ -1,4 +1,5 @@
 """Views & serializers for Congestion Detection & Monitoring."""
+
 from django.utils import timezone
 from rest_framework import serializers, viewsets
 from rest_framework.decorators import action
@@ -38,7 +39,9 @@ class CongestionEventSerializer(serializers.ModelSerializer):
 
 
 class CongestionEventViewSet(viewsets.ModelViewSet):
-    queryset = CongestionEvent.objects.select_related("camera", "camera__zone", "road_segment").all()
+    queryset = CongestionEvent.objects.select_related(
+        "camera", "camera__zone", "road_segment"
+    ).all()
     serializer_class = CongestionEventSerializer
     permission_classes = [HasPermission]
     permission_map = {
