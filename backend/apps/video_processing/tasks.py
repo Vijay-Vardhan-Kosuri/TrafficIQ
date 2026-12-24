@@ -1,4 +1,5 @@
 """Celery asynchronous task executing the full OpenCV/AI video analytics pipeline."""
+
 import logging
 from collections import Counter
 from datetime import timedelta
@@ -30,14 +31,23 @@ logger = logging.getLogger("traffic_iq.video_pipeline")
 @shared_task(bind=True, max_retries=2)
 def process_video_task(self, job_id: str):
     """Process an uploaded traffic video through detection, tracking, density, congestion, prediction & signal optimization."""
-    job = VideoProcessingJob.objects.select_related("video", "camera", "camera__road_segment", "camera__zone").get(id=job_id)
+    job = VideoProcessingJob.objects.select_related(
+        "video", "camera", "camera__road_segment", "camera__zone"
+    ).get(id=job_id)
     job.status = VideoProcessingJob.STATUS_PROCESSING
     job.started_at = timezone.now()
     job.progress_pct = 5.0
-    job.processing_logs = [*job.processing_logs, f"[{timezone.now().isoformat()}] Starting CV pipeline"]
-    job.save(update_fields=["status", "started_at", "progress_pct", "processing_logs", "updated_at"])
+    job.processing_logs = [
+        *job.processing_logs,
+        f"[{timezone.now().isoformat()}] Starting CV pipeline",
+    ]
+    job.save(
+        update_fields=["status", "started_at", "progress_pct", "processing_logs", "updated_at"]
+    )
 
-    broadcast_traffic_event("job_progress", {"job_id": str(job.id), "status": "processing", "progress_pct": 5.0})
+    broadcast_traffic_event(
+        "job_progress", {"job_id": str(job.id), "status": "processing", "progress_pct": 5.0}
+    )
 
     try:
         video_path = job.video.file.path
@@ -54,7 +64,9 @@ def process_video_task(self, job_id: str):
         job.video.frame_count = total_frames
         job.video.duration_seconds = round(total_frames / max(fps, 1.0), 2)
         job.video.resolution = f"{width}x{height}"
-        job.video.save(update_fields=["fps", "frame_count", "duration_seconds", "resolution", "updated_at"])
+        job.video.save(
+            update_fields=["fps", "frame_count", "duration_seconds", "resolution", "updated_at"]
+        )
 
         job.total_frames = total_frames
         job.save(update_fields=["total_frames", "updated_at"])
@@ -72,7 +84,9 @@ def process_video_task(self, job_id: str):
             defaults={"model_type": MLModelVersion.TYPE_DETECTION, "framework": detector.backend},
         )
 
-        num_lanes = job.camera.road_segment.lanes_count if (job.camera and job.camera.road_segment) else 4
+        num_lanes = (
+            job.camera.road_segment.lanes_count if (job.camera and job.camera.road_segment) else 4
+        )
         sample_rate = max(1, int(job.frame_sample_rate))
 
         frame_idx = 0
@@ -141,7 +155,9 @@ def process_video_task(self, job_id: str):
             density_thresholds = get_setting_value("density.thresholds")
             estimator = TrafficDensityEstimator(thresholds=density_thresholds)
             # Normalize per sampled window so short clips also produce realistic scores
-            effective_count = max(unique_vehicle_count, len(detection_objs) // max(1, frames_processed))
+            effective_count = max(
+                unique_vehicle_count, len(detection_objs) // max(1, frames_processed)
+            )
             density_res = estimator.estimate(
                 vehicle_count=effective_count,
                 lane_counts=dict(lane_counts),
@@ -156,7 +172,8 @@ def process_video_task(self, job_id: str):
                 density_score=density_res.density_score,
                 density_level=density_res.density_level,
                 lane_densities=density_res.lane_densities,
-                interval_start=now - timedelta(seconds=max(1, int(job.video.duration_seconds or 10))),
+                interval_start=now
+                - timedelta(seconds=max(1, int(job.video.duration_seconds or 10))),
                 interval_end=now,
             )
 
@@ -192,7 +209,10 @@ def process_video_task(self, job_id: str):
             pred_model_ver, _ = MLModelVersion.objects.get_or_create(
                 name="TrafficIQ-RandomForest",
                 version="1.0.0",
-                defaults={"model_type": MLModelVersion.TYPE_PREDICTION, "framework": "scikit-learn"},
+                defaults={
+                    "model_type": MLModelVersion.TYPE_PREDICTION,
+                    "framework": "scikit-learn",
+                },
             )
             TrafficPrediction.objects.create(
                 camera=job.camera,
@@ -241,7 +261,9 @@ def process_video_task(self, job_id: str):
                     target_role_slug="traffic_operator",
                     zone=job.camera.zone,
                     event_type="high_density",
-                    severity=Notification.SEVERITY_WARNING if density_res.density_level == "high" else Notification.SEVERITY_CRITICAL,
+                    severity=Notification.SEVERITY_WARNING
+                    if density_res.density_level == "high"
+                    else Notification.SEVERITY_CRITICAL,
                     title=f"{density_res.density_level.title()} Traffic Density at {job.camera.camera_code}",
                     message=f"Detected {effective_count} vehicles (density score {density_res.density_score:.1f}).",
                 )
@@ -275,7 +297,10 @@ def process_video_task(self, job_id: str):
         job.status = VideoProcessingJob.STATUS_FAILED
         job.error_message = str(exc)
         job.completed_at = timezone.now()
-        job.processing_logs = [*job.processing_logs, f"[{timezone.now().isoformat()}] Failed: {exc}"]
+        job.processing_logs = [
+            *job.processing_logs,
+            f"[{timezone.now().isoformat()}] Failed: {exc}",
+        ]
         job.save()
         broadcast_traffic_event(
             "job_failed", {"job_id": str(job.id), "status": "failed", "error": str(exc)}
