@@ -1,4 +1,5 @@
 """Intelligent congestion detection using density, accumulation, and optional speed."""
+
 from dataclasses import dataclass
 
 
