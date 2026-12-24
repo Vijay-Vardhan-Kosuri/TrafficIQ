@@ -1,4 +1,5 @@
 """Request context middleware for audit logging."""
+
 import threading
 
 _request_local = threading.local()
