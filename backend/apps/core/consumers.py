@@ -1,4 +1,5 @@
 """WebSocket consumer and broadcast helpers for real-time TrafficIQ events."""
+
 import json
 
 from asgiref.sync import async_to_sync
